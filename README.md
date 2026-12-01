@@ -7,6 +7,14 @@
  Este es un proyecto en C++ en el cual el usuario tiene su equipo Pokémon y puede almacenarlo dentro de un sistema de cajas similar al de los videojuegos de las consolas de Nintendo. El programa permite gestionar perfiles de jugadores, navegar entre cajas de almacenamiento, consultar una Pokédex completa, ordenar los Pokémon almacenados, realizar búsquedas por nombre o mote y guardar los cambios en archivos de texto.
 </div>
 
+## Complejidad total del proyecto
+<div align="justify">
+
+Considerando **n** como el número total de Pokémon en el inventario del jugador, **c** como la cantidad de cajas en la lista doblemente ligada circular y **p** como el total de especies en la Pokédex (p = 1,025):
+
+* **Complejidad Temporal Total:** **O(n log n)** en la operación principal del sistema, acotada por el algoritmo de ordenamiento **Merge Sort** (`ordenar_caja`) sobre el inventario del jugador. El resto de las operaciones frecuentes se mantienen en **O(1)** para la navegación entre cajas y páginas de la Pokédex (`siguiente_caja`, `caja_anterior`, `next_p`, `previous_p`), **O(log p)** promedio para búsquedas en la Pokédex y **O(n)** para búsquedas, inserciones, transferencias, liberaciones y persistencia en archivos.
+</div>
+
 ## Tecnologías y estructuras implementadas
 <div align="justify">
  Para el desarrollo del proyecto se tomaron las siguientes decisiones técnicas:
