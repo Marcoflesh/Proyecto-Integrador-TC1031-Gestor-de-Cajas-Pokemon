@@ -17,6 +17,9 @@
 4. **Persistencia con archivos CSV/TXT y archivos temporales:** Se eligió el formato separado por comas en texto plano porque es ligero y fácil de inspeccionar en cualquier editor. Para la escritura se implementó un esquema de archivo temporal (`.temp`) seguido de `remove()` y `rename()`, evitando que el archivo original se corrompa si el programa se interrumpe a mitad del guardado. Para la generación de estos archivos se utilizó la ayuda de IA generativa para poder realizar los documentos en el formato requerido de una manera más simple y uniforme. Los archivos generados con IA son `Ash.txt`, `Red.txt` y `pokedex_completa.txt`. 
 </div>
 
+## NOTA
+Los comentarios a mayor profundidad sobre cada método implementado en el proyecto se encuentran dentro de los archivos .h (`Pokemon.h`, `PC.h`, `Usuario.h`) 
+
 ## Estructuras de datos utilizadas
 <div align="justify">
  
@@ -93,6 +96,18 @@ setlocale(LC_NUMERIC, "C");
 ```
 
 ## Compilar
+Descargar el archivo zip del repositorio o escribir desde la terminal:
+``` bash
+git clone https://github.com/Marcoflesh/Proyecto-Integrador-TC1031-Gestor-de-Cajas-Pokemon.git
+```
+
+Posteriormente hacer:
+
+``` bash
+cd Proyecto Integrador
+```
+
+Una vez dentro de la carpeta, escribir en la terminal:
 
 ``` bash
 g++ main.cpp PC.cpp Pokemon.cpp User.cpp -o main
