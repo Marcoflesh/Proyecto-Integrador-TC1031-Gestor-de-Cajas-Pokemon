@@ -11,8 +11,8 @@
 <div align="justify">
  Para el desarrollo del proyecto se tomaron las siguientes decisiones técnicas:
 
-1. **Lista Doblemente Ligada Circular para las cajas (`Nodo` en `PC`):** En los videojuegos de Pokémon, al avanzar más allá de la última caja el jugador regresa automáticamente a la primera, y al retroeder desde la primera pasa a la última. Se eligió una lista doblemente ligada circular porque modela este comportamiento de forma natural: cada nodo apunta a su caja `siguiente` y `anterior`, logrando que el cambio de caja (`[A]` y `[D]`) ocurra en tiempo constante $O(1)$ sin importar cuántas cajas existan.
-2. **Árbol Binario de Búsqueda (BST) para la Pokédex (`Pokedex` y `NodoPokedex`):** Al agregar un nuevo Pokémon al PC el programa le pedía al usuario que escriba manualmente el ID y los tipos elementales, esto generaba errores de captura e inconsistencias. La solución fue implementar un BST que carga l0s 1,025 Pokemón desde `pokedex_completa.txt` ordenadas alfabéticamente por nombre. Esto permite buscar cualquier Pokemón en O(log n) en promedio para autocompletar su ID y tipos oficiales, además de permitir listar toda la Pokédex en orden alfabético (A-Z) mediante un recorrido `inorder`.
+1. **Lista Doblemente Ligada para las cajas (`Nodo` en `PC`):** En los videojuegos de Pokémon, al avanzar más allá de la última caja el jugador regresa automáticamente a la primera, y al retroeder desde la primera pasa a la última. Se eligió una lista doblemente ligada porque modela este comportamiento de forma natural; cada nodo apunta a su caja `siguiente` y `anterior`, logrando que el cambio de caja (`[A]` y `[D]`) ocurra en tiempo constante $O(1)$ sin importar cuántas cajas existan.
+2. **Árbol Binario de Búsqueda (BST) para la Pokédex (`Pokedex` y `NodoPokedex`):** Al agregar un nuevo Pokémon al PC el programa le **pedía** al usuario que escriba manualmente el ID y los tipos elementales, esto generaba errores de captura e inconsistencias. La solución fue implementar un BST que carga l0s 1,025 Pokemón desde `pokedex_completa.txt` ordenadas alfabéticamente por nombre. Esto permite buscar cualquier Pokemón en O(log n) en promedio para autocompletar su ID y tipos oficiales, además de permitir listar toda la Pokédex en orden alfabético (A-Z) mediante un recorrido `inorder`.
 3. **Vector (`vector<PokeCapturado>`) para el inventario:** Se utilizó un `vector` para almacenar los Pokémon capturados del jugador porque facilita el acceso indexado en O(1) al dibujar la cuadrícula de 6x5 y permite aplicar el algoritmo de ordenamiento `Merge Sort` sobre arreglos pegados.
 4. **Persistencia con archivos CSV/TXT y archivos temporales:** Se eligió el formato separado por comas en texto plano porque es ligero y fácil de inspeccionar en cualquier editor. Para la escritura se implementó un esquema de archivo temporal (`.temp`) seguido de `remove()` y `rename()`, evitando que el archivo original se corrompa si el programa se interrumpe a mitad del guardado. Para la generación de estos archivos se utilizó la ayuda de IA generativa para poder realizar los documentos en el formato requerido de una manera más simple y uniforme. Los archivos generados con IA son `Ash.txt`, `Red.txt` y `pokedex_completa.txt`. 
 </div>
@@ -23,8 +23,8 @@ Los comentarios a mayor profundidad sobre cada método implementado en el proyec
 ## Estructuras de datos utilizadas
 <div align="justify">
  
-### 1. Lista Doblemente Ligada Circular (`Nodo` en `PC` y `NodoPagina` en `PaginadorPokedex`)
-Cada caja está representada por un objeto de la clase `Nodo` con su nombre y dos punteros (`siguiente` y `anterior`). La clase `PC` mantiene los punteros `primera_caja` y `caja_actual`. `PaginadorPokedex` agrupa la Pokédex en nodos `NodoPagina` de hasta 100 Pokémon enlazados circularmente.
+### 1. Lista Doblemente Ligada (`Nodo` en `PC` y `NodoPagina` en `PaginaPokedex`)
+Cada caja está representada por un objeto de la clase `Nodo` con su nombre y dos punteros (`siguiente` y `anterior`). La clase `PC` mantiene los punteros `primera_caja` y `caja_actual`. `PaginaPokedex` agrupa la Pokédex en nodos `NodoPagina` de hasta 100 Pokémon enlazados circularmente.
 * **Navegar a caja siguiente / anterior (`siguiente_caja`, `caja_anterior`):**
   * Nivel de complejidad: O(1), ya que solo mueve el puntero `caja_actual` al nodo de a lado.
 * **Buscar o cambiar a una caja por nombre (`buscar_caja`, `cambiar_caja`):**
@@ -36,10 +36,10 @@ Cada caja está representada por un objeto de la clase `Nodo` con su nombre y do
   * Nivel de complejidad: O(n). Debido a que primero se ejecuta `buscar_caja` para verificar que no exista una caja con el mismo nombre.
 * **Liberar memoria de cajas (`limpiar_cajas`):**
   * Nivel de complejidad: O(n), recorriendo y aplicando `delete` a cada nodo de la lista.
-* **Construir páginas de la Pokédex (`PaginadorPokedex`):**
-  * Nivel de complejidad: O(n), recorriendo una sola vez el vector ordenado obtenido del BST para crear las páginas de 100 Pokémon e insertarlas al final de la lista circular.
-* **Navegar entre páginas de la Pokédex (`siguiente_pagina`, `pagina_anterior`, `vacio`):**
-  * Nivel de complejidad: O(1), moviendo únicamente el puntero `pagina_actual`.
+* **Construir páginas de la Pokédex (`PaginaPokedex`):**
+  * Nivel de complejidad: O(n), recorriendo una sola vez el vector ordenado obtenido del BST para crear las páginas de 100 Pokémon e insertarlas al final de la lista doblemente ligada.
+* **Navegar entre páginas de la Pokédex (`siguiente`, `anterior`, `vacio`):**
+  * Nivel de complejidad: O(1), moviendo únicamente el puntero `p_actual`.
  
 ### 2. Árbol Binario de Búsqueda (`Pokedex` y `NodoPokedex`)
 Almacena el catálogo de los Pokémon. Cada `NodoPokedex` contiene un objeto `Pokemon` y los punteros `left` y `right`. Sea x el número total de Pokemon en la Pokédex (x = 1025):
